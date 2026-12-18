@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2 class="logo">MyPortfolio</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div>
+        <h1>Hello, I'm <span>Praveen</span></h1>
+        <h2>Web Developer</h2>
+        <p>Welcome to my personal portfolio website.</p>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+</section>
+
+<section id="about">
+    <h1>About Me</h1>
+    <p>
+        I am a passionate student interested in web development.
+        I enjoy creating beautiful and responsive websites
+        using HTML, CSS and JavaScript.
+    </p>
+</section>
+
+<section id="skills">
+    <h1>My Skills</h1>
+    <div class="cards">
+        <div class="card">HTML</div>
+        <div class="card">CSS</div>
+        <div class="card">JavaScript</div>
+        <div class="card">Python</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h1>My Projects</h1>
+    <div class="cards">
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>My personal portfolio website.</p>
+        </div>
+        <div class="card">
+            <h3>Calculator</h3>
+            <p>A simple calculator using JavaScript.</p>
+        </div>
+        <div class="card">
+            <h3>Landing Page</h3>
+            <p>A responsive landing page design.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h1>Contact Me</h1>
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+    <p id="message"></p>
+</section>
+
+<footer>
+    <p>© 2026 Praveen | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
