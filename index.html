@@ -3,187 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Praveen Kumar | Software Developer</title>
+<title>Praveen Kumar | Portfolio</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    background: #050510;q    
-    color: white;
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
+  background: #050b18;
+  color: white;
+  line-height: 1.7;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 8%;
-    position: sticky;
-    top: 0;
-    background: #080817;
-    z-index: 10;
-    border-bottom: 1px solid #15152d;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #080f20;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #123c65;
 }
 
 .logo {
-    font-size: 25px;
-    color: #00d9ff;
-    font-weight: bold;
-    text-shadow: 0 0 12px #00d9ff;
+  color: #00c8ff;
+  font-size: 25px;
+  font-weight: bold;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    transition: .3s;
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
 }
 
 nav a:hover {
-    color: #00d9ff;
+  color: #00c8ff;
 }
 
 section {
-    padding: 85px 10%;
-    min-height: 65vh;
+  padding: 75px 10%;
 }
 
-.home {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    min-height: 85vh;
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
 }
 
-.home h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    color: #00d9ff;
-    text-shadow: 0 0 20px #007bff;
-    margin: 15px 0;
+.hero h3 {
+  color: #00c8ff;
 }
 
-.home h2 {
-    color: #ff3158;
-    margin-bottom: 15px;
+.hero h1 {
+  font-size: clamp(35px, 6vw, 55px);
+  line-height: 1.2;
+  margin: 12px 0;
 }
 
-.home p, .about p {
-    color: #c6c6d5;
-    line-height: 1.8;
+.hero h1 span {
+  color: #00c8ff;
+}
+
+.hero p {
+  color: #bdc9da;
+  max-width: 500px;
+  margin: 15px 0;
 }
 
 .profile {
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    border: 4px solid #00d9ff;
-    box-shadow: 0 0 25px #00d9ff,
-                0 0 45px #ff3158;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 65px;
-    font-weight: bold;
-    color: #00d9ff;
-    background: #111125;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 5px solid #00c8ff;
+  box-shadow: 0 0 30px #008cff;
+  object-fit: cover;
 }
 
 .btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 13px 25px;
-    background: #00cfff;
-    color: #050510;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    box-shadow: 0 0 15px #00cfff;
+  display: inline-block;
+  background: #00bfff;
+  color: #00101e;
+  padding: 12px 22px;
+  margin-top: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-.heading {
-    text-align: center;
-    color: #00d9ff;
-    font-size: 35px;
-    margin-bottom: 35px;
-    text-shadow: 0 0 12px #007bff;
-}
-
-.skills, .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 20px;
+h2 {
+  color: #00c8ff;
+  font-size: 32px;
+  margin-bottom: 25px;
 }
 
 .card {
-    padding: 25px;
-    background: #101022;
-    border: 1px solid #00aaff;
-    border-radius: 12px;
-    box-shadow: 0 0 12px #0055aa55;
-    transition: .3s;
+  background: #101c30;
+  border: 1px solid #174d78;
+  border-radius: 14px;
+  padding: 25px;
+  margin: 15px 0;
+  transition: 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-7px);
-    border-color: #ff3158;
-    box-shadow: 0 0 20px #ff315866;
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #007bff55;
 }
 
-.card h3 {
-    color: #00d9ff;
-    margin-bottom: 12px;
+.skills, .projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
 }
 
-.card p {
-    color: #c6c6d5;
-    line-height: 1.6;
+.skill {
+  text-align: center;
+  color: #00c8ff;
+  font-weight: bold;
 }
 
-.contact {
-    text-align: center;
+.project h3 {
+  color: #00c8ff;
+  margin-bottom: 10px;
 }
 
 .contact a {
-    color: #00d9ff;
-    text-decoration: none;
-    margin: 12px;
+  color: #00c8ff;
+  text-decoration: none;
 }
 
 footer {
-    text-align: center;
-    padding: 25px;
-    background: #080817;
-    color: #aaa;
+  text-align: center;
+  padding: 25px;
+  background: #080f20;
+  color: #aab8ca;
 }
 
 @media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
 
-    nav a {
-        margin: 7px;
-        font-size: 13px;
-    }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
 
-    .home {
-        flex-direction: column-reverse;
-        text-align: center;
-        justify-content: center;
-    }
+  nav a {
+    margin: 0;
+  }
 
-    .profile {
-        width: 180px;
-        height: 180px;
-    }
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 60px;
+  }
+
+  .profile {
+    width: 190px;
+    height: 190px;
+  }
+
+  section {
+    padding: 55px 7%;
+  }
 }
 </style>
 </head>
@@ -191,77 +188,95 @@ footer {
 <body>
 
 <header>
-    <div class="logo">PRAVEEN.</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
+  <div class="logo">Praveen.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<section class="home" id="home">
-    <div>
-        <h2>Hello, I'm</h2>
-        <h1>PRAVEEN KUMAR</h1>
-        <h2>Software Developer</h2>
-        <p>Welcome to my personal portfolio website.</p>
-        <p>Creative Developer | Web Designer | Programmer</p>
-        <a href="#contact" class="btn">Contact Me</a>
-    </div>
+<section class="hero" id="home">
+  <div>
+    <h3>WELCOME TO MY PORTFOLIO</h3>
+    <h1>Hello, I'm <span>Praveen Kumar</span></h1>
+    <h3>Software Developer</h3>
+    <p>
+      A passionate student interested in web development
+      and technology. I enjoy creating modern websites
+      and learning new technologies.
+    </p>
+    <a href="#projects" class="btn">Explore My Portfolio →</a>
+  </div>
 
-    <div class="profile">PK</div>
+  <img class="profile"
+  src="https://placehold.co/400x400/101c30/00c8ff?text=Your+Photo"
+  alt="Praveen Kumar">
 </section>
 
 <section id="about">
-    <h2 class="heading">About Me</h2>
-    <p style="text-align:center">
-        Hello! I'm Praveen Kumar, an aspiring Software Developer.
-        I am passionate about web development, programming
-        and creating beautiful digital experiences.
-        I enjoy learning new technologies and building projects.
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      Hello! I'm Praveen Kumar, a passionate student
+      interested in software development and modern
+      web technologies. I enjoy learning new skills
+      and creating creative projects.
+      My goal is to become a successful software developer.
     </p>
+  </div>
 </section>
 
 <section id="skills">
-    <h2 class="heading">My Skills</h2>
-    <div class="skills">
-        <div class="card"><h3>HTML</h3><p>Web Page Structure</p></div>
-        <div class="card"><h3>CSS</h3><p>Web Design & Styling</p></div>
-        <div class="card"><h3>JavaScript</h3><p>Interactive Websites</p></div>
-    </div>
+  <h2>My Skills</h2>
+  <div class="skills">
+    <div class="card skill">HTML<br>Web Structure</div>
+    <div class="card skill">CSS<br>Web Styling</div>
+    <div class="card skill">JavaScript<br>Interactive Apps</div>
+    <div class="card skill">Python<br>Programming</div>
+  </div>
 </section>
 
 <section id="projects">
-    <h2 class="heading">My Projects</h2>
-    <div class="projects">
-        <div class="card">
-            <h3>Portfolio Website</h3>
-            <p>My personal portfolio using HTML and CSS.</p>
-        </div>
-        <div class="card">
-            <h3>Web Design</h3>
-            <p>A creative and responsive web design project.</p>
-        </div>
-        <div class="card">
-            <h3>JavaScript Project</h3>
-            <p>An interactive website using JavaScript.</p>
-        </div>
+  <h2>My Projects</h2>
+  <div class="projects">
+    <div class="card project">
+      <h3>Portfolio Website</h3>
+      <p>A personal website to showcase my skills and work.</p>
     </div>
+    <div class="card project">
+      <h3>Web Development</h3>
+      <p>Creative and responsive web design projects.</p>
+    </div>
+    <div class="card project">
+      <h3>Python Projects</h3>
+      <p>Simple programming projects using Python.</p>
+    </div>
+  </div>
 </section>
 
-<section id="contact" class="contact">
-    <h2 class="heading">Contact Me</h2>
-    <p>Let's connect and create something amazing!</p>
-    <p>
-        <a href="https://github.com/praveenkumar200510">GitHub</a>
-        <a href="mailto:yourmail@gmail.com">Email Me</a>
-    </p>
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <h3>My Education</h3>
+    <p>Add your college, course, and education details here.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="card contact">
+    <p>Email: <a href="mailto:yourmail@gmail.com">yourmail@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/yourusername">Visit My GitHub</a></p>
+  </div>
 </section>
 
 <footer>
-    © 2026 PRAVEEN KUMAR | All Rights Reserved
+  <p>© 2026 Praveen Kumar | All Rights Reserved.</p>
+  <p>Designed with ❤️ by Praveen Kumar</p>
 </footer>
 
 </body>
