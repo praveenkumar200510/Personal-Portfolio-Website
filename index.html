@@ -1,15 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praveen | Developer Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praveen Kumar | Software Developer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050510;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    position: sticky;
+    top: 0;
+    background: #080817;
+    z-index: 10;
+    border-bottom: 1px solid #15152d;
+}
+
+.logo {
+    font-size: 25px;
+    color: #00d9ff;
+    font-weight: bold;
+    text-shadow: 0 0 12px #00d9ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #00d9ff;
+}
+
+section {
+    padding: 85px 10%;
+    min-height: 65vh;
+}
+
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: 85vh;
+}
+
+.home h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    color: #00d9ff;
+    text-shadow: 0 0 20px #007bff;
+    margin: 15px 0;
+}
+
+.home h2 {
+    color: #ff3158;
+    margin-bottom: 15px;
+}
+
+.home p, .about p {
+    color: #c6c6d5;
+    line-height: 1.8;
+}
+
+.profile {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    border: 4px solid #00d9ff;
+    box-shadow: 0 0 25px #00d9ff,
+                0 0 45px #ff3158;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    font-weight: bold;
+    color: #00d9ff;
+    background: #111125;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #00cfff;
+    color: #050510;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 0 15px #00cfff;
+}
+
+.heading {
+    text-align: center;
+    color: #00d9ff;
+    font-size: 35px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 12px #007bff;
+}
+
+.skills, .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    background: #101022;
+    border: 1px solid #00aaff;
+    border-radius: 12px;
+    box-shadow: 0 0 12px #0055aa55;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #ff3158;
+    box-shadow: 0 0 20px #ff315866;
+}
+
+.card h3 {
+    color: #00d9ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c6c6d5;
+    line-height: 1.6;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact a {
+    color: #00d9ff;
+    text-decoration: none;
+    margin: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080817;
+    color: #aaa;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 13px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .profile {
+        width: 180px;
+        height: 180px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <h2>PRAVEEN<span>.</span></h2>
+    <div class="logo">PRAVEEN.</div>
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -19,59 +201,68 @@
     </nav>
 </header>
 
-<section id="home" class="hero">
+<section class="home" id="home">
     <div>
-        <h3>WELCOME TO MY PORTFOLIO</h3>
-        <h1>Hi, I'm <span>Praveen</span></h1>
-        <h2>Aspiring Software Developer</h2>
-        <p>Passionate about Coding, Technology and Innovation.</p>
-        <a href="#projects" class="btn">Explore My Work</a>
+        <h2>Hello, I'm</h2>
+        <h1>PRAVEEN KUMAR</h1>
+        <h2>Software Developer</h2>
+        <p>Welcome to my personal portfolio website.</p>
+        <p>Creative Developer | Web Designer | Programmer</p>
+        <a href="#contact" class="btn">Contact Me</a>
     </div>
+
+    <div class="profile">PK</div>
 </section>
 
 <section id="about">
-    <h1>About <span>Me</span></h1>
-    <p>I am a Computer Science student interested in
-    software development, programming and web technologies.</p>
+    <h2 class="heading">About Me</h2>
+    <p style="text-align:center">
+        Hello! I'm Praveen Kumar, an aspiring Software Developer.
+        I am passionate about web development, programming
+        and creating beautiful digital experiences.
+        I enjoy learning new technologies and building projects.
+    </p>
 </section>
 
 <section id="skills">
-    <h1>My <span>Skills</span></h1>
-    <div class="cards">
-        <div class="card">HTML</div>
-        <div class="card">CSS</div>
-        <div class="card">JavaScript</div>
-        <div class="card">Java</div>
-        <div class="card">C Programming</div>
-        <div class="card">Git & GitHub</div>
+    <h2 class="heading">My Skills</h2>
+    <div class="skills">
+        <div class="card"><h3>HTML</h3><p>Web Page Structure</p></div>
+        <div class="card"><h3>CSS</h3><p>Web Design & Styling</p></div>
+        <div class="card"><h3>JavaScript</h3><p>Interactive Websites</p></div>
     </div>
 </section>
 
 <section id="projects">
-    <h1>My <span>Projects</span></h1>
-    <div class="cards">
+    <h2 class="heading">My Projects</h2>
+    <div class="projects">
         <div class="card">
-            <h2>CITYPULSE AI</h2>
-            <p>Urban Resilience Platform</p>
+            <h3>Portfolio Website</h3>
+            <p>My personal portfolio using HTML and CSS.</p>
         </div>
         <div class="card">
-            <h2>Portfolio Website</h2>
-            <p>Personal Developer Portfolio</p>
+            <h3>Web Design</h3>
+            <p>A creative and responsive web design project.</p>
+        </div>
+        <div class="card">
+            <h3>JavaScript Project</h3>
+            <p>An interactive website using JavaScript.</p>
         </div>
     </div>
 </section>
 
-<section id="contact">
-    <h1>Contact <span>Me</span></h1>
-    <p>Let's connect and build something amazing!</p>
-    <a href="https://github.com/praveenkumar200510"
-       class="btn">GitHub Profile</a>
+<section id="contact" class="contact">
+    <h2 class="heading">Contact Me</h2>
+    <p>Let's connect and create something amazing!</p>
+    <p>
+        <a href="https://github.com/praveenkumar200510">GitHub</a>
+        <a href="mailto:yourmail@gmail.com">Email Me</a>
+    </p>
 </section>
 
 <footer>
-    <p>© 2026 Praveen | Designed with ❤️</p>
+    © 2026 PRAVEEN KUMAR | All Rights Reserved
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
