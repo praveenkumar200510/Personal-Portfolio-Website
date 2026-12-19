@@ -1,11 +1,18 @@
+// Smooth scrolling for navigation
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const target = document.querySelector(
+            this.getAttribute('href')
+        );
 
-const form = document.getElementById("contactForm");
-
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    document.getElementById("message").textContent =
-        "Thank you! Your message was received in this demo.";
-
-    form.reset();
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
 });
+
+// Welcome message
+console.log("Welcome to Praveen's Portfolio!");
