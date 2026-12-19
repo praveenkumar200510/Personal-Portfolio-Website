@@ -4,279 +4,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Praveen Kumar | Portfolio</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #050b18;
-  color: white;
-  line-height: 1.7;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: #080f20;
-  padding: 18px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #123c65;
-}
-
-.logo {
-  color: #00c8ff;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 18px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #00c8ff;
-}
-
-section {
-  padding: 75px 10%;
-}
-
-.hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 35px;
-}
-
-.hero h3 {
-  color: #00c8ff;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 55px);
-  line-height: 1.2;
-  margin: 12px 0;
-}
-
-.hero h1 span {
-  color: #00c8ff;
-}
-
-.hero p {
-  color: #bdc9da;
-  max-width: 500px;
-  margin: 15px 0;
-}
-
-.profile {
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  border: 5px solid #00c8ff;
-  box-shadow: 0 0 30px #008cff;
-  object-fit: cover;
-}
-
-.btn {
-  display: inline-block;
-  background: #00bfff;
-  color: #00101e;
-  padding: 12px 22px;
-  margin-top: 15px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-h2 {
-  color: #00c8ff;
-  font-size: 32px;
-  margin-bottom: 25px;
-}
-
-.card {
-  background: #101c30;
-  border: 1px solid #174d78;
-  border-radius: 14px;
-  padding: 25px;
-  margin: 15px 0;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px #007bff55;
-}
-
-.skills, .projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
-}
-
-.skill {
-  text-align: center;
-  color: #00c8ff;
-  font-weight: bold;
-}
-
-.project h3 {
-  color: #00c8ff;
-  margin-bottom: 10px;
-}
-
-.contact a {
-  color: #00c8ff;
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #080f20;
-  color: #aab8ca;
-}
-
-@media(max-width: 700px) {
-  header {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  nav a {
-    margin: 0;
-  }
-
-  .hero {
-    flex-direction: column-reverse;
-    text-align: center;
-    padding-top: 60px;
-  }
-
-  .profile {
-    width: 190px;
-    height: 190px;
-  }
-
-  section {
-    padding: 55px 7%;
-  }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#050d1b;color:white;line-height:1.7}
+header{position:sticky;top:0;background:#071426;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-size:25px;color:#00d4ff;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:#00d4ff}
+section{padding:75px 8%}
+.hero{min-height:85vh;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero h4{color:#00d4ff;letter-spacing:3px}
+.hero h1{font-size:48px;line-height:1.2;margin:15px 0}
+.hero h2{color:#00d4ff;margin-bottom:15px}
+.hero p{max-width:500px;color:#c4d1df}
+.profile{width:270px;height:270px;border-radius:50%;object-fit:cover;border:5px solid #00cfff;box-shadow:0 0 35px #00cfff}
+.btn{display:inline-block;margin-top:25px;padding:12px 25px;background:#00cfff;color:#00111f;border-radius:25px;text-decoration:none;font-weight:bold}
+.heading{text-align:center;font-size:32px;margin-bottom:35px;color:#00d4ff}
+.about{text-align:center;max-width:750px;margin:auto;color:#d0d9e5}
+.skills,.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.card{background:#10223b;padding:25px;border-radius:15px;border:1px solid #173e60;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:#00d4ff}
+.card h3{color:#00d4ff;margin-bottom:10px}
+.card p{color:#c4d1df}
+.education{text-align:center;background:#10223b;padding:25px;border-radius:15px;max-width:650px;margin:auto}
+.contact{text-align:center;color:#d0d9e5}
+footer{text-align:center;padding:20px;background:#071426;color:#aaa}
+@media(max-width:600px){
+header{padding:15px 4%;flex-wrap:wrap;gap:12px}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{margin:0;font-size:12px}
+.hero{text-align:center;justify-content:center}
+.hero h1{font-size:36px}
+.profile{width:210px;height:210px}
+section{padding:55px 6%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">Praveen.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<div class="logo">Praveen.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
-  <div>
-    <h3>WELCOME TO MY PORTFOLIO</h3>
-    <h1>Hello, I'm <span>Praveen Kumar</span></h1>
-    <h3>Software Developer</h3>
-    <p>
-      A passionate student interested in web development
-      and technology. I enjoy creating modern websites
-      and learning new technologies.
-    </p>
-    <a href="#projects" class="btn">Explore My Portfolio →</a>
-  </div>
-
-  <img class="profile"
-  src="https://placehold.co/400x400/101c30/00c8ff?text=Your+Photo"
-  alt="Praveen Kumar">
+<div>
+<h4>WELCOME TO MY PORTFOLIO</h4>
+<h1>Hello, I'm<br>Praveen Kumar</h1>
+<h2>Software Developer</h2>
+<p>A passionate student interested in web development and technology. I enjoy learning new skills and building creative projects.</p>
+<a href="#about" class="btn">Explore My Portfolio →</a>
+</div>
+<img src="main_developer_pic.jpeg" alt="Praveen Kumar" class="profile">
 </section>
 
 <section id="about">
-  <h2>About Me</h2>
-  <div class="card">
-    <p>
-      Hello! I'm Praveen Kumar, a passionate student
-      interested in software development and modern
-      web technologies. I enjoy learning new skills
-      and creating creative projects.
-      My goal is to become a successful software developer.
-    </p>
-  </div>
+<h2 class="heading">About Me</h2>
+<div class="about">
+<p>Hello! I'm Praveen Kumar, a passionate student interested in software development and modern web technologies. I enjoy learning new skills and creating creative, responsive websites. My goal is to become a successful software developer.</p>
+</div>
 </section>
 
 <section id="skills">
-  <h2>My Skills</h2>
-  <div class="skills">
-    <div class="card skill">HTML<br>Web Structure</div>
-    <div class="card skill">CSS<br>Web Styling</div>
-    <div class="card skill">JavaScript<br>Interactive Apps</div>
-    <div class="card skill">Python<br>Programming</div>
-  </div>
+<h2 class="heading">My Skills</h2>
+<div class="skills">
+<div class="card"><h3>HTML</h3><p>Web Page Structure</p></div>
+<div class="card"><h3>CSS</h3><p>Creative Web Design</p></div>
+<div class="card"><h3>JavaScript</h3><p>Interactive Websites</p></div>
+<div class="card"><h3>Python</h3><p>Programming</p></div>
+</div>
 </section>
 
 <section id="projects">
-  <h2>My Projects</h2>
-  <div class="projects">
-    <div class="card project">
-      <h3>Portfolio Website</h3>
-      <p>A personal website to showcase my skills and work.</p>
-    </div>
-    <div class="card project">
-      <h3>Web Development</h3>
-      <p>Creative and responsive web design projects.</p>
-    </div>
-    <div class="card project">
-      <h3>Python Projects</h3>
-      <p>Simple programming projects using Python.</p>
-    </div>
-  </div>
+<h2 class="heading">My Projects</h2>
+<div class="projects">
+<div class="card"><h3>Portfolio Website</h3><p>My personal responsive portfolio website.</p></div>
+<div class="card"><h3>Web Design</h3><p>Creative website design using HTML and CSS.</p></div>
+<div class="card"><h3>Python Project</h3><p>Programming projects using Python.</p></div>
+</div>
 </section>
 
 <section id="education">
-  <h2>Education</h2>
-  <div class="card">
-    <h3>My Education</h3>
-    <p>Add your college, course, and education details here.</p>
-  </div>
+<h2 class="heading">Education</h2>
+<div class="education">
+<h3>My Education</h3>
+<p>Add your college, course and education details here.</p>
+</div>
 </section>
 
 <section id="contact">
-  <h2>Contact Me</h2>
-  <div class="card contact">
-    <p>Email: <a href="mailto:yourmail@gmail.com">yourmail@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/yourusername">Visit My GitHub</a></p>
-  </div>
+<h2 class="heading">Contact Me</h2>
+<div class="contact">
+<p>Email: Add your email address</p>
+<p>GitHub: github.com/praveenkumar200510</p>
+<a class="btn" href="https://github.com/praveenkumar200510" target="_blank">Visit My GitHub</a>
+</div>
 </section>
 
 <footer>
-  <p>© 2026 Praveen Kumar | All Rights Reserved.</p>
-  <p>Designed with ❤️ by Praveen Kumar</p>
+<p>© 2026 Praveen Kumar | All Rights Reserved.</p>
+<p>Designed with ❤️ by Praveen Kumar</p>
 </footer>
 
 </body>
