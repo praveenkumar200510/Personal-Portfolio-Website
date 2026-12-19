@@ -1,138 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
     scroll-behavior: smooth;
 }
 
 body {
-    background: #0f172a;
-    color: white;
+    background: #050816;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 8%;
-    background: #111827;
+    padding: 22px 8%;
+    background: rgba(5, 8, 22, 0.95);
+    border-bottom: 1px solid #00c8ff;
     position: sticky;
     top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
 }
 
-.logo, span {
-    color: #38bdf8;
+header h2 {
+    font-size: 28px;
+    color: #00c8ff;
+    text-shadow: 0 0 15px #00c8ff;
+}
+
+header span, section span {
+    color: #a855f7;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
+    margin-left: 22px;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: #38bdf8;
+    color: #00c8ff;
+    text-shadow: 0 0 15px #00c8ff;
 }
 
 .hero {
-    min-height: 80vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    padding: 50px 10%;
+    padding: 80px 10%;
+    background:
+    radial-gradient(circle at 80% 30%, #30106b, transparent 35%),
+    radial-gradient(circle at 10% 80%, #062b55, transparent 35%),
+    #050816;
+}
+
+.hero h3 {
+    color: #00c8ff;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: 45px;
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #00c8ff;
+    text-shadow: 0 0 25px #00c8ff;
 }
 
 .hero h2 {
-    margin: 15px 0;
-    color: #38bdf8;
+    color: #b58aff;
+    margin-bottom: 20px;
+    font-size: 26px;
 }
 
 .hero p {
-    margin-bottom: 25px;
+    color: #cbd5e1;
+    font-size: 17px;
+    margin-bottom: 35px;
 }
 
-.btn, button {
-    background: #38bdf8;
-    color: #0f172a;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(90deg, #00c8ff, #8b5cf6);
+    color: white;
     text-decoration: none;
-    cursor: pointer;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 0 20px #00c8ff;
+    transition: 0.3s;
 }
 
-section:not(.hero) {
-    padding: 70px 10%;
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px #a855f7;
+}
+
+section {
+    padding: 90px 10%;
     text-align: center;
 }
 
 section h1 {
-    color: #38bdf8;
-    margin-bottom: 25px;
+    font-size: 42px;
+    margin-bottom: 35px;
+}
+
+section p {
+    color: #cbd5e1;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
 }
 
 .cards {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
 }
 
 .card {
-    background: #1e293b;
-    padding: 30px;
-    border-radius: 10px;
-    min-width: 180px;
-    flex: 1;
+    background: linear-gradient(145deg, #111c38, #0a1025);
+    border: 1px solid #00c8ff;
+    border-radius: 20px;
+    padding: 35px;
+    min-width: 200px;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.15);
+    transition: 0.4s;
 }
 
 .card:hover {
-    background: #334155;
-    transform: translateY(-5px);
-    transition: 0.3s;
+    transform: translateY(-12px) scale(1.03);
+    border-color: #a855f7;
+    box-shadow: 0 0 30px #00c8ff;
 }
 
-form {
-    max-width: 450px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-input, textarea {
-    padding: 14px;
-    border: none;
-    border-radius: 5px;
-}
-
-textarea {
-    height: 120px;
+.card h2 {
+    color: #00c8ff;
+    margin-bottom: 12px;
 }
 
 footer {
+    background: #080d20;
+    padding: 30px;
     text-align: center;
-    padding: 25px;
-    background: #111827;
+    color: #00c8ff;
+    border-top: 1px solid #00c8ff;
 }
 
-@media(max-width: 650px) {
+@media(max-width: 700px) {
     header {
         flex-direction: column;
-        gap: 15px;
+        gap: 18px;
+    }
+
+    nav {
+        text-align: center;
     }
 
     nav a {
-        margin: 5px;
+        margin: 7px;
         display: inline-block;
     }
 
-    .hero h1 {
+    .hero {
+        min-height: 75vh;
+        padding: 60px 7%;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    section h1 {
         font-size: 32px;
     }
 }
