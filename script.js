@@ -1,13 +1,16 @@
 const canvas = document.getElementById("heartCanvas");
+const hero = document.querySelector(".hero");
 
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(
-    75,
-    window.innerWidth / window.innerHeight,
+    65,
+    hero.clientWidth / hero.clientHeight,
     0.1,
-    1000
+    100
 );
+
+camera.position.z = 9;
 
 const renderer = new THREE.WebGLRenderer({
     canvas: canvas,
@@ -15,58 +18,127 @@ const renderer = new THREE.WebGLRenderer({
     antialias: true
 });
 
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setSize(hero.clientWidth, hero.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-camera.position.z = 5;
+// Heart shape
+const shape = new THREE.Shape();
 
-const heartShape = new THREE.Shape();
+shape.moveTo(0, 0);
+shape.bezierCurveTo(-0.5, 0.5, -1, 1.5, -2, 1);
+shape.bezierCurveTo(-4, 0, -1, -2, 0, -3);
+shape.bezierCurveTo(1, -2, 4, 0, 2, 1);
+shape.bezierCurveTo(1, 1.5, 0.5, 0.5, 0, 0);
 
-heartShape.moveTo(0, 0);
-heartShape.bezierCurveTo(0, 0, -1, 1.2, -1.5, 0.5);
-heartShape.bezierCurveTo(-2.2, -0.5, 0, -1.8, 0, -2);
-heartShape.bezierCurveTo(0, -1.8, 2.2, -0.5, 1.5, 0.5);
-heartShape.bezierCurveTo(1, 1.2, 0, 0, 0, 0);
-
-const geometry = new THREE.ExtrudeGeometry(heartShape, {
+const geometry = new THREE.ExtrudeGeometry(shape, {
     depth: 0.4,
     bevelEnabled: true,
-    bevelSegments: 4,
-    steps: 2,
-    bevelSize: 0.1,
-    bevelThickness: 0.1
+    bevelSegments: 3,
+    bevelSize: 0.12,
+    bevelThickness: 0.12
 });
 
-const material = new THREE.MeshStandardMaterial({
-    color: 0xff168d,
-    metalness: 0.5,
-    roughness: 0.2,
-    emissive: 0x550022
-});
+// Main 3D heart
+const mainHeart = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({
+        color: 0xff168d,
+        metalness: 0.5,
+        roughness: 0.2,
+        emissive: 0x880033
+    })
+);
 
-const heart = new THREE.Mesh(geometry, material);
-heart.scale.set(0.8, 0.8, 0.8);
-scene.add(heart);
+mainHeart.scale.set(0.5, 0.5, 0.5);
+mainHeart.position.set(3, 0, 0);
+scene.add(mainHeart);
 
+// Floating hearts
+const hearts = [];
+
+for (let i = 0; i < 35; i++) {
+
+    const heart = new THREE.Mesh(
+        geometry,
+        new THREE.MeshBasicMaterial({
+            color: [0xff168d, 0xff69b4, 0xffffff][i % 3],
+            transparent: true,
+            opacity: 0.65
+        })
+    );
+
+    const size = 0.04 + Math.random() * 0.09;
+
+    heart.scale.set(size, size, size);
+
+    heart.position.set(
+        (Math.random() - 0.5) * 18,
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 5
+    );
+
+    heart.userData.speed = 0.005 + Math.random() * 0.015;
+
+    scene.add(heart);
+    hearts.push(heart);
+}
+
+// Lighting
 scene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
-const light = new THREE.PointLight(0xff3cac, 3);
-light.position.set(3, 3, 5);
+const light = new THREE.PointLight(0xff168d, 5);
+light.position.set(2, 3, 5);
 scene.add(light);
 
+// Mouse movement
+let mouseX = 0;
+let mouseY = 0;
+
+window.addEventListener("pointermove", (event) => {
+    mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
+});
+
+// Animation
 function animate() {
     requestAnimationFrame(animate);
 
-    heart.rotation.y += 0.008;
-    heart.rotation.x = Math.sin(Date.now() * 0.001) * 0.15;
+    mainHeart.rotation.y += 0.01;
+    mainHeart.rotation.x += 0.003;
+
+    mainHeart.position.x +=
+        (3 - mouseX * 0.8 - mainHeart.position.x) * 0.03;
+
+    mainHeart.position.y +=
+        (-mouseY * 0.8 - mainHeart.position.y) * 0.03;
+
+    // Floating animation
+    hearts.forEach((heart) => {
+        heart.position.y += heart.userData.speed;
+
+        heart.rotation.z += 0.01;
+
+        if (heart.position.y > 7) {
+            heart.position.y = -7;
+            heart.position.x = (Math.random() - 0.5) * 18;
+        }
+    });
+
+    // Background camera movement
+    camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.03;
+    camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.03;
+
+    camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
 }
 
 animate();
 
+// Responsive screen
 window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = hero.clientWidth / hero.clientHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    renderer.setSize(hero.clientWidth, hero.clientHeight);
 });
