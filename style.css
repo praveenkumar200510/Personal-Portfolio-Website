@@ -1,54 +1,7 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #090014;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(10,0,20,0.85);
-    z-index: 10;
-}
-
-nav h2 span, h1 span {
-    color: #ff3cac;
-}
-
-nav ul {
-    display: flex;
-    gap: 25px;
-    list-style: none;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-}
-
-nav a:hover {
-    color: #ff3cac;
-}
-
 .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 100px 10%;
     position: relative;
     overflow: hidden;
+    min-height: 100vh;
 }
 
 #heartCanvas {
@@ -56,84 +9,12 @@ nav a:hover {
     inset: 0;
     width: 100%;
     height: 100%;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 550px;
 }
 
-.hero-content h1 {
-    font-size: 55px;
-    margin: 20px 0;
-}
-
-.hero-content h2 {
-    color: #ff3cac;
-    margin-bottom: 20px;
-}
-
-.hero-content p {
-    line-height: 1.8;
-}
-
-.btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 14px 25px;
-    background: linear-gradient(45deg,#ff3cac,#784ba0);
-    color: white;
-    border-radius: 30px;
-    text-decoration: none;
-}
-
-section:not(.hero) {
-    padding: 100px 10%;
-    text-align: center;
-}
-
-section h1 {
-    margin-bottom: 30px;
-}
-
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
-
-.card {
-    padding: 35px;
-    margin: 10px;
-    min-width: 150px;
-    background: #1c1030;
-    border: 1px solid #ff3cac;
-    border-radius: 15px;
-    transition: 0.4s;
-}
-
-.card:hover {
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: 0 0 25px #ff3cac;
-}
-
-footer {
-    padding: 25px;
-    text-align: center;
-    background: #140820;
-}
-
-@media(max-width:700px) {
-    nav {
-        padding: 15px;
-    }
-    nav ul {
-        gap: 10px;
-        font-size: 11px;
-    }
-    .hero-content h1 {
-        font-size: 38px;
-    }
-}
