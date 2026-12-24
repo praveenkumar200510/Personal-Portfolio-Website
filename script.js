@@ -146,10 +146,10 @@ window.addEventListener("resize", () => {
 const intro = document.getElementById("intro");
 const enterBtn = document.getElementById("enterBtn");
 
-enterBtn.addEventListener("click", () => {
-    intro.classList.add("open");
+function openDoors() {
+    if (!intro || intro.classList.contains("open")) return;
 
-    enterBtn.disabled = true;
+    intro.classList.add("open");
 
     setTimeout(() => {
         intro.classList.add("hide");
@@ -158,4 +158,17 @@ enterBtn.addEventListener("click", () => {
     setTimeout(() => {
         intro.style.display = "none";
     }, 4200);
-});
+}
+
+if (enterBtn) {
+    enterBtn.addEventListener("click", openDoors);
+}
+
+const exploreBtn = document.querySelector(".hero-content .btn");
+
+if (exploreBtn) {
+    exploreBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        openDoors();
+    });
+}
