@@ -197,3 +197,137 @@ footer {
         font-size: 32px;
     }
 }
+
+V/* 3D DOOR INTRO */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #102f23;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+.door-scene {
+    position: absolute;
+    width: 320px;
+    height: 430px;
+    perspective: 1200px;
+}
+
+.door-frame {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    border: 12px solid #b89a60;
+    box-shadow: 0 0 50px #000;
+}
+
+.door {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #173e2c,
+        #285b40,
+        #102d20
+    );
+    border: 4px solid #c4a56b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 2.5s cubic-bezier(.7,0,.2,1);
+    transform-style: preserve-3d;
+}
+
+.door-left {
+    transform-origin: left;
+}
+
+.door-right {
+    transform-origin: right;
+}
+
+.door-design {
+    font-size: 65px;
+    color: #e4c98c;
+    text-shadow: 0 0 25px gold;
+}
+
+.door-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        #ffe6a8,
+        transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: 2s;
+}
+
+.intro-text {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    color: #fff2d4;
+    margin-top: 470px;
+}
+
+.intro-text h1 {
+    letter-spacing: 5px;
+    font-size: 25px;
+}
+
+.intro-text p {
+    margin: 12px;
+    letter-spacing: 4px;
+}
+
+#enterBtn {
+    margin-top: 15px;
+    padding: 14px 25px;
+    background: #d4b578;
+    color: #173e2c;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#intro.open .door-left {
+    transform: rotateY(-110deg);
+}
+
+#intro.open .door-right {
+    transform: rotateY(110deg);
+}
+
+#intro.open .door-light {
+    opacity: 0.8;
+}
+
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s;
+}
+
+@media(max-width: 500px) {
+    .door-scene {
+        width: 260px;
+        height: 350px;
+    }
+
+    .intro-text {
+        margin-top: 390px;
+    }
+
+    .intro-text h1 {
+        font-size: 19px;
+    }
+}
