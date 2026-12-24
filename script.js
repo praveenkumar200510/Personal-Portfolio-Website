@@ -142,3 +142,20 @@ window.addEventListener("resize", () => {
 
     renderer.setSize(hero.clientWidth, hero.clientHeight);
 });
+
+const intro = document.getElementById("intro");
+const enterBtn = document.getElementById("enterBtn");
+
+enterBtn.addEventListener("click", () => {
+    intro.classList.add("open");
+
+    enterBtn.disabled = true;
+
+    setTimeout(() => {
+        intro.classList.add("hide");
+    }, 2600);
+
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 4200);
+});
